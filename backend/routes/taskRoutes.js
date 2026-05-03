@@ -1,0 +1,11 @@
+import { Router } from "express";
+import auth from "../middleware/authMiddleware.js";
+import { requireRole } from "../middleware/roleMiddleware.js";
+import * as c from "../controllers/taskController.js";
+const r = Router();
+r.use(auth);
+r.get("/", c.listTasks);
+r.post("/", requireRole("admin"), c.createTask);
+r.put("/:id", c.updateTask);
+r.delete("/:id", requireRole("admin"), c.deleteTask);
+export default r;

@@ -1,0 +1,14 @@
+import { Router } from "express";
+import auth from "../middleware/authMiddleware.js";
+import { requireRole } from "../middleware/roleMiddleware.js";
+import * as c from "../controllers/projectController.js";
+const r = Router();
+r.use(auth);
+r.get("/", c.listProjects);
+r.get("/:id", c.getProject);
+r.post("/", requireRole("admin"), c.createProject);
+r.put("/:id", requireRole("admin"), c.updateProject);
+r.delete("/:id", requireRole("admin"), c.deleteProject);
+r.post("/:id/members", requireRole("admin"), c.addMember);
+r.delete("/:id/members/:userId", requireRole("admin"), c.removeMember);
+export default r;
